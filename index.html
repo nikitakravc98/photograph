@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алия Серикова — Фотограф в Караганде</title>
+<style>
+  :root{
+    --bg:#0e0d0f;
+    --bg-soft:#17151a;
+    --card:#1d1b21;
+    --line:#2c2930;
+    --text:#f3f0ec;
+    --muted:#a39fa8;
+    --accent:#c9a36b;
+    --accent-soft:#e0c79a;
+    --wa:#25d366;
+    --radius:18px;
+    --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-weight:700;line-height:1.15;letter-spacing:-0.02em}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .accent{color:var(--accent)}
+
+  /* ===== Header ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    backdrop-filter:blur(12px);
+    background:rgba(14,13,15,0.72);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    transition:padding .3s ease;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-size:20px;font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:34px;align-items:center}
+  .nav-links a{font-size:15px;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    background:var(--accent);color:#1a1410;padding:10px 22px;border-radius:40px;
+    font-weight:600;font-size:14px;transition:transform .2s,box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,163,107,.35)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
+  .burger span{width:26px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    background:
+      linear-gradient(105deg, rgba(14,13,15,.92) 0%, rgba(14,13,15,.55) 45%, rgba(14,13,15,.15) 100%),
+      url('https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  }
+  .hero-inner{padding-top:90px}
+  .eyebrow{
+    display:inline-block;font-size:13px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:22px;border:1px solid rgba(201,163,107,.4);
+    padding:7px 16px;border-radius:40px;
+  }
+  .hero h1{font-size:clamp(38px,6.5vw,76px);max-width:760px;margin-bottom:24px}
+  .hero p{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:520px;margin-bottom:38px}
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:46px;
+    font-weight:600;font-size:16px;cursor:pointer;border:none;transition:transform .2s,box-shadow .2s;
+  }
+  .btn-primary{background:var(--accent);color:#1a1410}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(201,163,107,.4)}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-wa:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(37,211,102,.4)}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-stats{display:flex;gap:48px;margin-top:64px;flex-wrap:wrap}
+  .stat .num{font-size:38px;font-weight:700;color:var(--accent-soft)}
+  .stat .label{font-size:14px;color:var(--muted)}
+
+  /* ===== Section base ===== */
+  section{padding:100px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 60px}
+  .sec-head .eyebrow{margin-bottom:16px}
+  .sec-head h2{font-size:clamp(30px,4.5vw,48px);margin-bottom:16px}
+  .sec-head p{color:var(--muted);font-size:17px}
+
+  /* ===== Gallery ===== */
+  .gallery{background:var(--bg-soft)}
+  .filters{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+  .filter-btn{
+    background:transparent;border:1px solid var(--line);color:var(--muted);
+    padding:9px 22px;border-radius:40px;cursor:pointer;font-size:14px;transition:.2s;
+  }
+  .filter-btn.active,.filter-btn:hover{background:var(--accent);border-color:var(--accent);color:#1a1410;font-weight:600}
+  .grid{
+    columns:3;column-gap:18px;
+  }
+  .grid-item{
+    break-inside:avoid;margin-bottom:18px;border-radius:14px;overflow:hidden;position:relative;
+    cursor:pointer;transition:.3s;
+  }
+  .grid-item img{width:100%;transition:transform .6s ease}
+  .grid-item:hover img{transform:scale(1.07)}
+  .grid-item .overlay{
+    position:absolute;inset:0;background:linear-gradient(to top,rgba(14,13,15,.85),transparent 55%);
+    display:flex;align-items:flex-end;padding:18px;opacity:0;transition:.3s;
+  }
+  .grid-item:hover .overlay{opacity:1}
+  .overlay span{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--accent-soft)}
+
+  /* ===== Services / Pricing ===== */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .price-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:36px 30px;position:relative;transition:transform .3s,border-color .3s;
+    display:flex;flex-direction:column;
+  }
+  .price-card:hover{transform:translateY(-8px);border-color:var(--accent)}
+  .price-card.featured{border-color:var(--accent);background:linear-gradient(180deg,#221d18,#1d1b21)}
+  .badge{
+    position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--accent);color:#1a1410;font-size:12px;font-weight:700;
+    padding:6px 16px;border-radius:40px;letter-spacing:1px;text-transform:uppercase;
+  }
+  .price-card h3{font-size:22px;margin-bottom:8px}
+  .price-card .desc{color:var(--muted);font-size:14px;margin-bottom:22px;min-height:42px}
+  .price{font-size:40px;font-weight:700;color:var(--accent-soft);margin-bottom:4px}
+  .price small{font-size:16px;color:var(--muted);font-weight:400}
+  .price-card ul{list-style:none;margin:24px 0 28px}
+  .price-card li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:#d7d3cd;display:flex;gap:10px;align-items:flex-start}
+  .price-card li::before{content:"✓";color:var(--accent);font-weight:700}
+  .price-card .btn{margin-top:auto;width:100%;justify-content:center}
+
+  /* ===== About ===== */
+  .about{background:var(--bg-soft)}
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;align-items:center}
+  .about-img{position:relative}
+  .about-img img{border-radius:var(--radius);width:100%}
+  .about-img .frame{
+    position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--accent);
+    border-radius:var(--radius);z-index:-1;
+  }
+  .about-text h2{font-size:clamp(28px,4vw,42px);margin-bottom:22px}
+  .about-text p{color:var(--muted);margin-bottom:18px;font-size:17px}
+  .about-text .sign{font-style:italic;color:var(--accent-soft);font-size:20px;margin-top:8px}
+
+  /* ===== Booking ===== */
+  .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+  .form-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:40px;
+  }
+  .form-group{margin-bottom:20px}
+  .form-group label{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
+  .form-group input,.form-group select,.form-group textarea{
+    width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;color:var(--text);font-size:15px;font-family:inherit;transition:border-color .2s;
+  }
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent)}
+  .form-group textarea{resize:vertical;min-height:90px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form-card .btn{width:100%;justify-content:center;margin-top:6px}
+  .form-note{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+
+  .contact-info{display:flex;flex-direction:column;gap:22px}
+  .info-item{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);padding:22px;border-radius:14px}
+  .info-icon{
+    width:48px;height:48px;flex-shrink:0;border-radius:12px;background:rgba(201,163,107,.12);
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .info-item h4{font-size:16px;margin-bottom:3px}
+  .info-item p,.info-item a{color:var(--muted);font-size:15px}
+  .info-item a:hover{color:var(--accent)}
+  .map-embed{border-radius:14px;overflow:hidden;border:1px solid var(--line);height:200px}
+  .map-embed iframe{width:100%;height:100%;border:0;filter:grayscale(.4) invert(.9) hue-rotate(180deg)}
+
+  /* ===== Footer ===== */
+  footer{background:#0a090b;padding:50px 0 30px;border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+  .socials{display:flex;gap:14px}
+  .socials a{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;transition:.2s;font-size:16px;
+  }
+  .socials a:hover{background:var(--accent);border-color:var(--accent);color:#1a1410}
+  .copy{color:var(--muted);font-size:14px;margin-top:24px;text-align:center}
+
+  /* ===== Float WhatsApp ===== */
+  .wa-float{
+    position:fixed;bottom:26px;right:26px;z-index:200;width:60px;height:60px;border-radius:50%;
+    background:var(--wa);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(37,211,102,.45);animation:pulse 2.4s infinite;transition:transform .2s;
+  }
+  .wa-float:hover{transform:scale(1.1)}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  /* ===== Lightbox ===== */
+  .lightbox{
+    position:fixed;inset:0;background:rgba(8,7,9,.95);z-index:300;display:none;
+    align-items:center;justify-content:center;padding:30px;
+  }
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:90vw;max-height:88vh;border-radius:12px}
+  .lb-close{position:absolute;top:24px;right:30px;font-size:40px;color:#fff;cursor:pointer;line-height:1}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  /* ===== Responsive ===== */
+  @media(max-width:980px){
+    .grid{columns:2}
+    .price-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .booking-grid{grid-template-columns:1fr;gap:36px}
+  }
+  @media(max-width:680px){
+    .nav-links{
+      position:fixed;top:72px;right:0;width:75%;height:calc(100vh - 72px);
+      background:var(--bg-soft);flex-direction:column;padding:40px 30px;gap:26px;
+      transform:translateX(100%);transition:transform .3s;align-items:flex-start;
+    }
+    .nav-links.open{transform:none}
+    .burger{display:flex}
+    .grid{columns:1}
+    .hero-stats{gap:30px}
+    .form-row{grid-template-columns:1fr}
+    section{padding:70px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="wrap nav">
+    <div class="logo">Алия<span>.</span>Серикова</div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#gallery">Портфолио</a>
+      <a href="#prices">Цены</a>
+      <a href="#about">Обо мне</a>
+      <a href="#booking">Контакты</a>
+      <a href="#booking" class="nav-cta">Записаться</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Фотограф · Караганда</span>
+    <h1>Останавливаю мгновения, которые хочется хранить</h1>
+    <p>Семейные, индивидуальные и love story съёмки в Караганде. Естественный свет, живые эмоции и профессиональная обработка каждого кадра.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn btn-primary">Записаться на съёмку</a>
+      <a href="https://wa.me/77001234567?text=Здравствуйте!%20Хочу%20записаться%20на%20фотосессию" target="_blank" rel="noopener" class="btn btn-wa">
+        Написать в WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">8 лет</div><div class="label">опыта съёмок</div></div>
+      <div class="stat"><div class="num">600+</div><div class="label">довольных клиентов</div></div>
+      <div class="stat"><div class="num">50k+</div><div class="label">кадров в портфолио</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Gallery ===== -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Портфолио</span>
+      <h2>Примеры моих работ</h2>
+      <p>Каждая съёмка — это отдельная история. Выберите категорию, чтобы посмотреть больше.</p>
+    </div>
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="portrait">Портрет</button>
+      <button class="filter-btn" data-filter="family">Семья</button>
+      <button class="filter-btn" data-filter="love">Love Story</button>
+      <button class="filter-btn" data-filter="wedding">Свадьба</button>
+    </div>
+    <div class="grid" id="grid">
+      <!-- items injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pricing ===== -->
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Стоимость</span>
+      <h2>Пакеты фотосъёмки</h2>
+      <p>Прозрачные цены без скрытых доплат. Все цены указаны в тенге (₸).</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <h3>Экспресс</h3>
+        <p class="desc">Идеально для индивидуального портрета или контента для соцсетей.</p>
+        <div class="price">25 000 <small>₸</small></div>
+        <ul>
+          <li>30 минут съёмки</li>
+          <li>1 локация</li>
+          <li>10 обработанных фото</li>
+          <li>Все исходники</li>
+          <li>Готовность 5 дней</li>
+        </ul>
+        <a href="#booking" class="btn btn-ghost" data-pkg="Экспресс">Выбрать пакет</a>
+      </div>
+
+      <div class="price-card featured reveal">
+        <span class="badge">Популярный</span>
+        <h3>Стандарт</h3>
+        <p class="desc">Лучший выбор для семейной или love story съёмки.</p>
+        <div class="price">45 000 <small>₸</small></div>
+        <ul>
+          <li>1.5 часа съёмки</li>
+          <li>2 локации</li>
+          <li>30 обработанных фото</li>
+          <li>Все исходники</li>
+          <li>Помощь со стилем образа</li>
+          <li>Готовность 7 дней</li>
+        </ul>
+        <a href="#booking" class="btn btn-primary" data-pkg="Стандарт">Выбрать пакет</a>
+      </div>
+
+      <div class="price-card reveal">
+        <h3>Премиум</h3>
+        <p class="desc">Полноценная история для свадьбы или большого события.</p>
+        <div class="price">90 000 <small>₸</small></div>
+        <ul>
+          <li>4 часа съёмки</li>
+          <li>Неограниченно локаций</li>
+          <li>80+ обработанных фото</li>
+          <li>Все исходники</li>
+          <li>Фотокнига в подарок</li>
+          <li>Готовность 10 дней</li>
+        </ul>
+        <a href="#booking" class="btn btn-ghost" data-pkg="Премиум">Выбрать пакет</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=80" alt="Фотограф Алия">
+      <div class="frame"></div>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">Обо мне</span>
+      <h2>Привет, я Алия — ваш фотограф в Караганде</h2>
+      <p>Уже более 8 лет я помогаю людям сохранять самые тёплые моменты их жизни. Я верю, что лучшие кадры рождаются, когда вы чувствуете себя свободно и естественно перед камерой.</p>
+      <p>Снимаю на профессиональную технику, работаю с естественным и студийным светом. Каждое фото проходит индивидуальную ретушь, чтобы вы получили результат, которым захочется делиться.</p>
+      <p class="sign">«Моя задача — чтобы через годы вы улыбались, глядя на эти снимки.»</p>
+      <a href="#booking" class="btn btn-primary" style="margin-top:14px">Давайте познакомимся</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Booking ===== -->
+<section id="booking">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Запись</span>
+      <h2>Записаться на съёмку</h2>
+      <p>Заполните форму — я свяжусь с вами в течение дня. Или напишите сразу в WhatsApp.</p>
+    </div>
+    <div class="booking-grid">
+      <div class="form-card reveal">
+        <form id="bookForm">
+          <div class="form-group">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" placeholder="Как к вам обращаться?" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Телефон</label>
+              <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+            </div>
+            <div class="form-group">
+              <label for="date">Желаемая дата</label>
+              <input type="date" id="date">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="pkg">Пакет съёмки</label>
+            <select id="pkg">
+              <option>Экспресс — 25 000 ₸</option>
+              <option selected>Стандарт — 45 000 ₸</option>
+              <option>Премиум — 90 000 ₸</option>
+              <option>Не определился(ась)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="msg">Комментарий</label>
+            <textarea id="msg" placeholder="Расскажите о пожеланиях к съёмке"></textarea>
+          </div>
+          <button type="submit" class="btn btn-wa">Отправить заявку в WhatsApp</button>
+          <p class="form-note">Нажимая кнопку, вы будете перенаправлены в WhatsApp с заполненной заявкой.</p>
+        </form>
+      </div>
+
+      <div class="contact-info reveal">
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div><h4>Локация</h4><p>г. Караганда, выезд по городу и области. Студийные съёмки по записи.</p></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div><h4>Телефон</h4><a href="tel:+77001234567">+7 (700) 123-45-67</a></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">💬</div>
+          <div><h4>WhatsApp</h4><a href="https://wa.me/77001234567" target="_blank" rel="noopener">Написать сообщение</a></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕒</div>
+          <div><h4>Время работы</h4><p>Ежедневно с 9:00 до 21:00</p></div>
+        </div>
+        <div class="map-embed">
+          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=73.05%2C49.78%2C73.18%2C49.84&layer=mapnik&marker=49.806%2C73.085" loading="lazy" title="Карта Караганды"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="logo">Алия<span>.</span>Серикова</div>
+      <div class="socials">
+        <a href="https://wa.me/77001234567" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram">📷</a>
+        <a href="tel:+77001234567" title="Позвонить">📞</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 Алия Серикова · Фотограф в Караганде · Все права защищены</p>
+  </div>
+</footer>
+
+<!-- Float WhatsApp -->
+<a href="https://wa.me/77001234567?text=Здравствуйте!%20Хочу%20записаться%20на%20фотосессию" target="_blank" rel="noopener" class="wa-float" title="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.518 5.26l-.999 3.648 3.97-1.299zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="lb-close" id="lbClose">&times;</span>
+  <img src="" alt="Просмотр фото" id="lbImg">
+</div>
+
+<script>
+  const WA = "77001234567"; // номер WhatsApp без +, замените на свой
+
+  /* ---------- Gallery data (Unsplash photo IDs) ---------- */
+  const photos = [
+    {cat:"portrait", id:"1524504388940-b1c1722653e1", label:"Портрет"},
+    {cat:"family",   id:"1511895426328-dc8714191300", label:"Семья"},
+    {cat:"love",     id:"1521146764736-56c929d59c83", label:"Love Story"},
+    {cat:"wedding",  id:"1519741497674-611481863552", label:"Свадьба"},
+    {cat:"portrait", id:"1517841905240-472988babdf9", label:"Портрет"},
+    {cat:"family",   id:"1543342384-1f1350e27861",   label:"Семья"},
+    {cat:"love",     id:"1494774157365-9e04c6720e47", label:"Love Story"},
+    {cat:"wedding",  id:"1465495976277-4387d4b0b4c6", label:"Свадьба"},
+    {cat:"portrait", id:"1488426862026-3ee34a7d66df", label:"Портрет"},
+    {cat:"family",   id:"1602030638412-bb8dcc0bc8d0", label:"Семья"},
+    {cat:"love",     id:"1522673607200-164d1b6ce486", label:"Love Story"},
+    {cat:"wedding",  id:"1606800052052-a08af7148866", label:"Свадьба"},
+  ];
+
+  const grid = document.getElementById("grid");
+  function renderGrid(filter){
+    grid.innerHTML = "";
+    photos
+      .filter(p => filter==="all" || p.cat===filter)
+      .forEach(p=>{
+        const src = `https://images.unsplash.com/photo-${p.id}?auto=format&fit=crop&w=600&q=80`;
+        const big = `https://images.unsplash.com/photo-${p.id}?auto=format&fit=crop&w=1400&q=80`;
+        const item = document.createElement("div");
+        item.className = "grid-item";
+        item.innerHTML = `<img src="${src}" alt="${p.label}" loading="lazy">
+                          <div class="overlay"><span>${p.label}</span></div>`;
+        item.addEventListener("click", ()=>openLightbox(big));
+        grid.appendChild(item);
+      });
+  }
+  renderGrid("all");
+
+  /* ---------- Filters ---------- */
+  document.querySelectorAll(".filter-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      document.querySelector(".filter-btn.active").classList.remove("active");
+      btn.classList.add("active");
+      renderGrid(btn.dataset.filter);
+    });
+  });
+
+  /* ---------- Lightbox ---------- */
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  function openLightbox(src){ lbImg.src = src; lb.classList.add("open"); }
+  document.getElementById("lbClose").addEventListener("click", ()=>lb.classList.remove("open"));
+  lb.addEventListener("click", e=>{ if(e.target===lb) lb.classList.remove("open"); });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") lb.classList.remove("open"); });
+
+  /* ---------- Mobile menu ---------- */
+  const burger = document.getElementById("burger");
+  const navLinks = document.getElementById("navLinks");
+  burger.addEventListener("click", ()=>navLinks.classList.toggle("open"));
+  navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click", ()=>navLinks.classList.remove("open")));
+
+  /* ---------- Package buttons prefill select ---------- */
+  document.querySelectorAll("[data-pkg]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const sel = document.getElementById("pkg");
+      const map = {"Экспресс":0,"Стандарт":1,"Премиум":2};
+      if(btn.dataset.pkg in map) sel.selectedIndex = map[btn.dataset.pkg];
+    });
+  });
+
+  /* ---------- Booking form -> WhatsApp ---------- */
+  document.getElementById("bookForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const date = document.getElementById("date").value;
+    const pkg = document.getElementById("pkg").value;
+    const msg = document.getElementById("msg").value.trim();
+
+    let text = "Здравствуйте! Хочу записаться на фотосессию.\n\n";
+    text += "👤 Имя: " + name + "\n";
+    text += "📞 Телефон: " + phone + "\n";
+    if(date) text += "📅 Дата: " + date + "\n";
+    text += "📸 Пакет: " + pkg + "\n";
+    if(msg) text += "💬 Комментарий: " + msg;
+
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank");
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("show"); observer.unobserve(en.target);} });
+  }, {threshold:0.15});
+  document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
